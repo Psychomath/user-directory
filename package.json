@@ -1,0 +1,8 @@
+{
+  "name": "user-directory",
+  "version": "1.0.0",
+  "description": "User Directory with cached posts and sorting",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Directory</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 650px; margin: 2rem auto; padding: 0 1rem; }
+    .controls { margin-bottom: 1rem; }
+    .user-item { border-bottom: 1px solid #ddd; padding: 0.75rem 0; }
+    .user-name { cursor: pointer; font-weight: bold; color: #0056b3; }
+    .user-name:hover { text-decoration: underline; }
+    .user-city { color: #555; font-size: 0.9rem; margin-left: 0.5rem; }
+    .posts-list { margin-top: 0.5rem; padding-left: 1.5rem; color: #333; }
+  </style>
+</head>
+<body>
+  <h1>User Directory</h1>
+
+  <div id="status"></div>
+  <ul id="user-list" style="list-style: none; padding: 0;"></ul>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
