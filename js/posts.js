@@ -6,9 +6,13 @@ export async function getPosts(userId) {
     return JSON.parse(cached);
   }
 
-  const response = await fetch(`https://jsonplaceholder.typicode.com/posts?userId=${userId}`);
+  const response = await fetch(
+    `https://jsonplaceholder.typicode.com/posts?userId=${userId}`,
+  );
   if (!response.ok) {
-    throw new Error(`Failed to fetch posts for user ${userId}: HTTP ${response.status}`);
+    throw new Error(
+      `Failed to fetch posts for user ${userId}: HTTP ${response.status}`,
+    );
   }
 
   const posts = await response.json();

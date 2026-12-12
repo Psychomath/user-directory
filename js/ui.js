@@ -1,30 +1,30 @@
-const userListEl = document.getElementById('user-list');
-const statusEl = document.getElementById('status');
+const userListEl = document.getElementById("user-list");
+const statusEl = document.getElementById("status");
 
 export function setStatus(message) {
   statusEl.textContent = message;
 }
 
 export function renderUsers(users, onUserClick) {
-  userListEl.innerHTML = '';
+  userListEl.innerHTML = "";
 
   users.forEach((user) => {
-    const li = document.createElement('li');
-    li.className = 'user-item';
+    const li = document.createElement("li");
+    li.className = "user-item";
 
-    const header = document.createElement('div');
+    const header = document.createElement("div");
 
-    const nameSpan = document.createElement('span');
-    nameSpan.className = 'user-name';
+    const nameSpan = document.createElement("span");
+    nameSpan.className = "user-name";
     nameSpan.textContent = user.name;
 
-    const citySpan = document.createElement('span');
-    citySpan.className = 'user-city';
+    const citySpan = document.createElement("span");
+    citySpan.className = "user-city";
     citySpan.textContent = `(${user.address.city})`;
 
-    const postsContainer = document.createElement('div');
+    const postsContainer = document.createElement("div");
 
-    nameSpan.addEventListener('click', () => {
+    nameSpan.addEventListener("click", () => {
       onUserClick(user.id, postsContainer);
     });
 
@@ -35,18 +35,18 @@ export function renderUsers(users, onUserClick) {
 }
 
 export function renderUserPosts(container, posts) {
-  container.innerHTML = '';
+  container.innerHTML = "";
 
   if (posts.length === 0) {
-    container.textContent = 'No posts found.';
+    container.textContent = "No posts found.";
     return;
   }
 
-  const ul = document.createElement('ul');
-  ul.className = 'posts-list';
+  const ul = document.createElement("ul");
+  ul.className = "posts-list";
 
   posts.forEach((post) => {
-    const li = document.createElement('li');
+    const li = document.createElement("li");
     li.textContent = post.title;
     ul.appendChild(li);
   });

@@ -8,10 +8,12 @@
  */
 export function filterUsers(users, options = {}) {
   if (!Array.isArray(users)) {
-    throw new TypeError('users must be an array');
+    throw new TypeError("users must be an array");
   }
 
-  const query = String(options.query ?? '').trim().toLowerCase();
+  const query = String(options.query ?? "")
+    .trim()
+    .toLowerCase();
 
   return users.filter((user) => user.name.toLowerCase().includes(query));
 }

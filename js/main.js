@@ -8,21 +8,21 @@
  * dummy data.
  */
 
-import { getUsers } from './users.js';
-import { getPosts } from './posts.js';
-import { renderUsers, renderUserPosts, setStatus } from './ui.js';
-import { filterUsers } from './filter.js';
+import { getUsers } from "./users.js";
+import { getPosts } from "./posts.js";
+import { renderUsers, renderUserPosts, setStatus } from "./ui.js";
+import { filterUsers } from "./filter.js";
 
-const searchInput = document.getElementById('search-input');
+const searchInput = document.getElementById("search-input");
 let currentUsers = [];
 
 async function handleUserClick(userId, postsContainer) {
-  if (postsContainer.innerHTML !== '') {
-    postsContainer.innerHTML = '';
+  if (postsContainer.innerHTML !== "") {
+    postsContainer.innerHTML = "";
     return;
   }
 
-  postsContainer.textContent = 'Loading posts...';
+  postsContainer.textContent = "Loading posts...";
 
   try {
     const posts = await getPosts(userId);
@@ -36,21 +36,21 @@ function updateUserList() {
   const filtered = filterUsers(currentUsers, { query: searchInput.value });
 
   if (filtered.length === 0 && currentUsers.length > 0) {
-    setStatus('No users match your search.');
+    setStatus("No users match your search.");
   } else {
-    setStatus('');
+    setStatus("");
   }
 
   renderUsers(filtered, handleUserClick);
 }
 
-searchInput.addEventListener('input', updateUserList);
+searchInput.addEventListener("input", updateUserList);
 
 async function init() {
-  setStatus('Loading users...');
+  setStatus("Loading users...");
   try {
     currentUsers = await getUsers();
-    setStatus('');
+    setStatus("");
     updateUserList();
   } catch (error) {
     setStatus(`Error: ${error.message}`);

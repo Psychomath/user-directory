@@ -1,5 +1,5 @@
-const USERS_CACHE_KEY = 'user_directory_users';
-const USERS_URL = 'https://jsonplaceholder.typicode.com/users';
+const USERS_CACHE_KEY = "user_directory_users";
+const USERS_URL = "https://jsonplaceholder.typicode.com/users";
 
 export async function getUsers() {
   const cached = localStorage.getItem(USERS_CACHE_KEY);
