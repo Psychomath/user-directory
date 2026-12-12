@@ -11,9 +11,10 @@
 import { getUsers } from "./users.js";
 import { getPosts } from "./posts.js";
 import { renderUsers, renderUserPosts, setStatus } from "./ui.js";
-import { filterUsers } from "./filter.js";
+import { filterUsers, sortUsers } from "./filter.js";
 
 const searchInput = document.getElementById("search-input");
+const sortSelect = document.getElementById("sort-select");
 let currentUsers = [];
 
 async function handleUserClick(userId, postsContainer) {
@@ -41,10 +42,12 @@ function updateUserList() {
     setStatus("");
   }
 
-  renderUsers(filtered, handleUserClick);
+  const sorted = sortUsers(filtered, sortSelect.value);
+  renderUsers(sorted, handleUserClick);
 }
 
 searchInput.addEventListener("input", updateUserList);
+sortSelect.addEventListener("change", updateUserList);
 
 async function init() {
   setStatus("Loading users...");
