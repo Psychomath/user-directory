@@ -11,7 +11,9 @@
 import { getUsers } from './users.js';
 import { getPosts } from './posts.js';
 import { renderUsers, renderUserPosts, setStatus } from './ui.js';
+import { filterUsers } from './filter.js';
 
+const searchInput = document.getElementById('search-input');
 let currentUsers = [];
 
 async function handleUserClick(userId, postsContainer) {
@@ -31,8 +33,18 @@ async function handleUserClick(userId, postsContainer) {
 }
 
 function updateUserList() {
-  renderUsers(currentUsers, handleUserClick);
+  const filtered = filterUsers(currentUsers, { query: searchInput.value });
+
+  if (filtered.length === 0 && currentUsers.length > 0) {
+    setStatus('No users match your search.');
+  } else {
+    setStatus('');
+  }
+
+  renderUsers(filtered, handleUserClick);
 }
+
+searchInput.addEventListener('input', updateUserList);
 
 async function init() {
   setStatus('Loading users...');
